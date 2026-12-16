@@ -7,6 +7,7 @@ import TA from '@/components/TA';
 import TechIcon from '@/components/TechIcon';
 import { getExperience, getPosts, getProjects, getSite, getStack } from '@/lib/data';
 import { cld, fmtDate } from '@/lib/shared';
+import { ldJson, personLd } from '@/lib/seo';
 
 export const revalidate = 60;
 
@@ -26,6 +27,7 @@ export default async function Home() {
 
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(personLd(s)) }} />
       <section className="hero" id="home">
         <div className="hero-in">
           <div className="hero-art">
@@ -104,6 +106,22 @@ export default async function Home() {
           )}
         </div>
 
+        <section id="services" className="rv">
+          <h2 className="h2">Software, Web &amp; App Development in Kenya,</h2>
+          <div className="h2s">What I Build</div>
+          <p className="p sm">I&apos;m Levy Makomere, a software developer in Kenya working with startups, businesses and organizations in Nairobi and across the country.</p>
+          <div className="svcs">
+            {[
+              ['Website development', 'Fast, mobile-friendly websites and web apps built to be found on Google.'],
+              ['Mobile app development', 'Android and iOS apps with a clean interface and a reliable backend.'],
+              ['SaaS & business software', 'Dashboards, internal tools and subscription products that run your operations.'],
+            ].map(([t, d], i) => (
+              <div className="svc rv" key={t} style={delay(i)}><h3>{t}</h3><p>{d}</p></div>
+            ))}
+          </div>
+          <Link className="more-link" href="/services">Web, app &amp; software developer in Kenya<Icon name="arrow" size={16} /></Link>
+        </section>
+
         <section id="work">
           <h2 className="h2 rv">All Projects,</h2>
           <div className="h2s rv">Selected Work</div>
@@ -160,6 +178,7 @@ export default async function Home() {
         </section>
         <footer className="foot">
           <span>© {new Date().getFullYear()} {s.name}</span>
+          <Link href="/services">Services</Link>
           {posts.length > 0 && <Link href="/blog">Blog</Link>}
           <a href="#home"><Icon name="up" size={14} />Back to top</a>
         </footer>
