@@ -42,6 +42,7 @@ export default function Header({ shortName, initials, whatsapp, hasBlog }: {
           <Link className="brand" href="/"><span className="logo">{initials}</span><span className="bname">{shortName}</span></Link>
           <nav className="dnav" aria-label="Primary">
             {ITEMS.slice(1, 5).map((i) => <Link key={i.href} href={i.href}>{i.label}</Link>)}
+            <Link href="/services">Services</Link>
             {hasBlog && <Link href="/blog">Blog</Link>}
             <Link href="/#contact">Contact</Link>
           </nav>
