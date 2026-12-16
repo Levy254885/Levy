@@ -6,7 +6,7 @@ import { getPosts, getSite } from '@/lib/data';
 import { cld, fmtDate } from '@/lib/shared';
 
 export const revalidate = 60;
-export const metadata: Metadata = { title: 'Blog', description: 'Articles and notes.' };
+export const metadata: Metadata = { title: 'Blog', description: 'Articles on web development, mobile apps and software in Kenya by Levy Makomere.', alternates: { canonical: '/blog' } };
 
 export default async function BlogList() {
   const [posts, { s }] = await Promise.all([getPosts(), getSite()]);
