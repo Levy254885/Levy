@@ -292,3 +292,16 @@ section{padding-top:44px}
 .notfound{text-align:center;padding:90px 0 40px}
 .notfound h1{font-size:64px;color:var(--blue);font-weight:700}
 @media(min-width:760px){.pagehead h1{font-size:40px}}
+
+/* services */
+.svcs{display:grid;gap:14px;margin-top:20px}
+.svc{background:var(--surface);border-radius:24px;padding:20px 20px 22px;box-shadow:var(--card-shadow);transition:transform .3s var(--ease),box-shadow .3s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(47,139,255,.14)}
+.svc h3{font-size:17px;font-weight:600;color:var(--btxt);line-height:1.35}
+.svc p{color:var(--muted);font-size:14.5px;line-height:1.65;margin-top:6px}
+.faq{margin-top:22px;display:grid;gap:12px}
+.faq details{background:var(--surface);border-radius:20px;padding:16px 20px;box-shadow:var(--card-shadow)}
+.faq summary{cursor:pointer;font-weight:600;font-size:15.5px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{color:var(--muted);font-size:14.5px;line-height:1.7;margin-top:10px}
+@media(min-width:900px){.svcs{grid-template-columns:repeat(3,1fr);gap:22px}.svc{padding:28px}.svc h3{font-size:19px}}
