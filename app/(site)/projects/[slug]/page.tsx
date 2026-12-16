@@ -8,6 +8,7 @@ import TechIcon from '@/components/TechIcon';
 import { getProject, getSite } from '@/lib/data';
 import { md } from '@/lib/md';
 import { cld } from '@/lib/shared';
+import { abs, crumbs, ldJson } from '@/lib/seo';
 
 export const revalidate = 60;
 type Props = { params: Promise<{ slug: string }> };
@@ -16,7 +17,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getProject((await params).slug);
   if (!p) return {};
   return {
-    title: p.title, description: p.summary || undefined,
+    title: `${p.title}${p.category ? ` - ${p.category}` : ''} project`, description: p.summary || undefined,
+    alternates: { canonical: `/projects/${p.slug}` },
     openGraph: { title: p.title, description: p.summary || undefined, images: p.image ? [cld(p.image.url, 1200)] : undefined },
   };
 }
@@ -26,6 +28,7 @@ export default async function ProjectPage({ params }: Props) {
   if (!p) notFound();
   return (
     <main className="wrap">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs([['Home', '/'], ['Projects', '/#work'], [p.title, `/projects/${p.slug}`]]), { '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.title, description: p.summary || undefined, url: abs(`/projects/${p.slug}`), image: p.image ? cld(p.image.url, 1200) : undefined, author: { '@type': 'Person', name: s.name, url: abs('/') }, keywords: p.tech.join(', ') }]) }} />
       <div className="page">
         <Link className="back" href="/#work"><Icon name="back" size={18} />All projects</Link>
         <div className="pagehead">
